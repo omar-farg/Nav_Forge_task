@@ -1,0 +1,52 @@
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+
+  <BehaviorTree ID="MainTree">
+    <ReactiveFallback name="BatteryGuard">
+      <ReactiveSequence name="MissionWithBatteryCheck">
+        <BatteryOK/>
+        <Sequence name="MissionSequence">
+          <SubTree ID="Perception"/>
+          <SubTree ID="GoToWaypoint" goal="wp1"/>
+          <SubTree ID="GoToWaypoint" goal="wp2"/>
+          <SubTree ID="GoToWaypoint" goal="wp3"/>
+        </Sequence>
+      </ReactiveSequence>
+      <ReturnToBase/>
+    </ReactiveFallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="GoToWaypoint">
+    <ForceSuccess name="SkipIfUnreachable">
+      <Sequence name="PlanAndDrive">
+        <SubTree ID="Planning" goal="{goal}" path="{path}"/>
+        <SubTree ID="Control" path="{path}"/>
+      </Sequence>
+    </ForceSuccess>
+  </BehaviorTree>
+
+  <BehaviorTree ID="Perception">
+    <Fallback name="LocalisationFallback">
+      <IsLocalised/>
+      <Relocalise/>
+    </Fallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="Planning">
+    <RetryUntilSuccessful num_attempts="3">
+      <Fallback name="ComputeOrWait">
+        <ComputePath goal="{goal}" path="{path}"/>
+        <Sequence name="WaitAndFail">
+          <Wait/>
+          <ForceFailure>
+            <AlwaysSuccess/>
+          </ForceFailure>
+        </Sequence>
+      </Fallback>
+    </RetryUntilSuccessful>
+  </BehaviorTree>
+
+  <BehaviorTree ID="Control">
+    <FollowPath path="{path}"/>
+  </BehaviorTree>
+
+</root>

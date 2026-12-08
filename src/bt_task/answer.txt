@@ -1,0 +1,8 @@
+Why use Fallback (Selector) nodes before nominal Sequence branches (e.g., BatteryOK / IsLocalised)?
+A Fallback node evaluates children from left to right until one succeeds, acting as a priority-ordered guard-and-recovery mechanism. Placing condition checks (BatteryOK, IsLocalised) before recovery actions (ReturnToBase, Relocalise) ensures the robot immediately aborts normal mission execution and triggers safe recovery whenever a critical constraint fails. Only when the guard condition succeeds does execution proceed to the main mission Sequence.
+
+How do SubTree modules (Perception, Planning, Control, VisitWaypoint) improve mission design?
+Encapsulating functional stages into reusable SubTree blocks keeps the top-level mission readable, modular, and easy to debug in Groot2. Instead of duplicating the ComputePath → FollowPath → Wait chain for every target, VisitWaypoint can be invoked repeatedly with different waypoint parameters while isolating changes to a single subtree definition.
+
+What role does the Blackboard play between nodes in the Behavior Tree?
+The Blackboard provides a shared key-value memory store that decouples individual BT nodes while letting them exchange runtime data through input and output ports. For example, a planning node writes a computed trajectory ({path}) to the blackboard, and the control node reads {path} to execute tracking without requiring direct code dependencies between the two nodes.
