@@ -1,26 +1,16 @@
-<sdf version='1.10'>
-  <world name='shapes'>
-  <plugin
-  filename="gz-sim-sensors-system"
-  name="gz::sim::systems::Sensors">
+<sdf version="1.10">
+  <world name="shapes">
+  <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
   <render_engine>ogre2</render_engine>
 </plugin>
 
-<plugin
-  filename="gz-sim-imu-system"
-  name="gz::sim::systems::Imu">
+<plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu">
 </plugin>
-<plugin
-      filename="gz-sim-physics-system"
-      name="gz::sim::systems::Physics">
+<plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics">
     </plugin>
-    <plugin
-      filename="gz-sim-user-commands-system"
-      name="gz::sim::systems::UserCommands">
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands">
     </plugin>
-    <plugin
-      filename="gz-sim-scene-broadcaster-system"
-      name="gz::sim::systems::SceneBroadcaster">
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster">
     </plugin>
     <scene>
       <ambient>1 1 1 1</ambient>
@@ -29,16 +19,16 @@
     </scene>
     <gravity>0 0 -9.8000000000000007</gravity>
     <magnetic_field>5.5644999999999998e-06 2.2875799999999999e-05 -4.2388400000000002e-05</magnetic_field>
-    <atmosphere type='adiabatic'/>
-    <physics type='ode'>
+    <atmosphere type="adiabatic" />
+    <physics type="ode">
       <max_step_size>0.001</max_step_size>
       <real_time_factor>1</real_time_factor>
       <real_time_update_rate>1000</real_time_update_rate>
     </physics>
-    <model name='ground_plane'>
+    <model name="ground_plane">
       <static>true</static>
-      <link name='link'>
-        <collision name='collision'>
+      <link name="link">
+        <collision name="collision">
           <geometry>
             <plane>
               <normal>0 0 1</normal>
@@ -47,13 +37,13 @@
           </geometry>
           <surface>
             <friction>
-              <ode/>
+              <ode />
             </friction>
-            <bounce/>
-            <contact/>
+            <bounce />
+            <contact />
           </surface>
         </collision>
-        <visual name='visual'>
+        <visual name="visual">
           <geometry>
             <plane>
               <normal>0 0 1</normal>
@@ -84,56 +74,9 @@
       <pose>0 0 0 0 0 0</pose>
       <self_collide>false</self_collide>
     </model>
-    <model name='box'>
-      <pose>-0.53194016218185425 -2.4771977501277011e-21 0.49999999990199806 3.9837558517715825e-21 -2.3794021987183628e-21 -4.216492601769779e-22</pose>
-      <link name='box_link'>
-        <inertial>
-          <inertia>
-            <ixx>0.16666</ixx>
-            <ixy>0</ixy>
-            <ixz>0</ixz>
-            <iyy>0.16666</iyy>
-            <iyz>0</iyz>
-            <izz>0.16666</izz>
-          </inertia>
-          <mass>1</mass>
-          <pose>0 0 0 0 0 0</pose>
-        </inertial>
-        <collision name='box_collision'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <visual name='box_visual'>
-          <geometry>
-            <box>
-              <size>1 1 1</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>1 0 0 1</ambient>
-            <diffuse>1 0 0 1</diffuse>
-            <specular>1 0 0 1</specular>
-          </material>
-        </visual>
-        <pose>0 0 0 0 0 0</pose>
-        <enable_wind>false</enable_wind>
-      </link>
-      <static>false</static>
-      <self_collide>false</self_collide>
-    </model>
-    <model name='cylinder'>
+    <model name="cylinder">
       <pose>3.0040974617004395 -1.5 0.49999899681693183 -2.0707841837223415e-19 1.4595581067177875e-19 2.596344864036847e-20</pose>
-      <link name='cylinder_link'>
+      <link name="cylinder_link">
         <inertial>
           <inertia>
             <ixx>0.14580000000000001</ixx>
@@ -146,7 +89,7 @@
           <mass>1</mass>
           <pose>0 0 0 0 0 0</pose>
         </inertial>
-        <collision name='cylinder_collision'>
+        <collision name="cylinder_collision">
           <geometry>
             <cylinder>
               <radius>0.5</radius>
@@ -155,13 +98,13 @@
           </geometry>
           <surface>
             <friction>
-              <ode/>
+              <ode />
             </friction>
-            <bounce/>
-            <contact/>
+            <bounce />
+            <contact />
           </surface>
         </collision>
-        <visual name='cylinder_visual'>
+        <visual name="cylinder_visual">
           <geometry>
             <cylinder>
               <radius>0.5</radius>
@@ -180,9 +123,9 @@
       <static>false</static>
       <self_collide>false</self_collide>
     </model>
-    <model name='sphere'>
+    <model name="sphere">
       <pose>-2.4673404693603516 1.5 0.499999999902001 0 0 0</pose>
-      <link name='sphere_link'>
+      <link name="sphere_link">
         <inertial>
           <inertia>
             <ixx>0.10000000000000001</ixx>
@@ -195,7 +138,7 @@
           <mass>1</mass>
           <pose>0 0 0 0 0 0</pose>
         </inertial>
-        <collision name='sphere_collision'>
+        <collision name="sphere_collision">
           <geometry>
             <sphere>
               <radius>0.5</radius>
@@ -203,13 +146,13 @@
           </geometry>
           <surface>
             <friction>
-              <ode/>
+              <ode />
             </friction>
-            <bounce/>
-            <contact/>
+            <bounce />
+            <contact />
           </surface>
         </collision>
-        <visual name='sphere_visual'>
+        <visual name="sphere_visual">
           <geometry>
             <sphere>
               <radius>0.5</radius>
@@ -227,9 +170,9 @@
       <static>false</static>
       <self_collide>false</self_collide>
     </model>
-    <model name='capsule'>
+    <model name="capsule">
       <pose>0 -3 0.499999999902001 0 0 0</pose>
-      <link name='capsule_link'>
+      <link name="capsule_link">
         <inertial>
           <inertia>
             <ixx>0.074153999999999998</ixx>
@@ -242,7 +185,7 @@
           <mass>1</mass>
           <pose>0 0 0 0 0 0</pose>
         </inertial>
-        <collision name='capsule_collision'>
+        <collision name="capsule_collision">
           <geometry>
             <capsule>
               <radius>0.20000000000000001</radius>
@@ -251,13 +194,13 @@
           </geometry>
           <surface>
             <friction>
-              <ode/>
+              <ode />
             </friction>
-            <bounce/>
-            <contact/>
+            <bounce />
+            <contact />
           </surface>
         </collision>
-        <visual name='capsule_visual'>
+        <visual name="capsule_visual">
           <geometry>
             <capsule>
               <radius>0.20000000000000001</radius>
@@ -276,9 +219,9 @@
       <static>false</static>
       <self_collide>false</self_collide>
     </model>
-    <model name='ellipsoid'>
+    <model name="ellipsoid">
       <pose>0.90091905076354084 2.0826467480263635 0.18666845290193237 -1.5707964531936363 1.3774897075216133 -2.5523864983679494</pose>
-      <link name='ellipsoid_link'>
+      <link name="ellipsoid_link">
         <inertial>
           <inertia>
             <ixx>0.068000000000000005</ixx>
@@ -291,7 +234,7 @@
           <mass>1</mass>
           <pose>0 0 0 0 0 0</pose>
         </inertial>
-        <collision name='ellipsoid_collision'>
+        <collision name="ellipsoid_collision">
           <geometry>
             <ellipsoid>
               <radii>0.20000000000000001 0.29999999999999999 0.5</radii>
@@ -299,13 +242,13 @@
           </geometry>
           <surface>
             <friction>
-              <ode/>
+              <ode />
             </friction>
-            <bounce/>
-            <contact/>
+            <bounce />
+            <contact />
           </surface>
         </collision>
-        <visual name='ellipsoid_visual'>
+        <visual name="ellipsoid_visual">
           <geometry>
             <ellipsoid>
               <radii>0.20000000000000001 0.29999999999999999 0.5</radii>
@@ -323,10 +266,10 @@
       <static>false</static>
       <self_collide>false</self_collide>
     </model>
-    <model name='cone'>
+    <model name="cone">
       <pose>-0.49630435028033615 4.2771329464284031 0.22292529595318339 2.0344439581058826 0.078094328597912294 2.1078694138172747</pose>
-      <link name='cone_link'>
-        <inertial auto='true'>
+      <link name="cone_link">
+        <inertial auto="true">
           <density>1</density>
           <pose>0 0 -0.25 0 0 0</pose>
           <mass>0.26179938779914941</mass>
@@ -339,7 +282,7 @@
             <izz>0.019634954084936207</izz>
           </inertia>
         </inertial>
-        <collision name='cone_collision'>
+        <collision name="cone_collision">
           <geometry>
             <cone>
               <radius>0.5</radius>
@@ -348,13 +291,13 @@
           </geometry>
           <surface>
             <friction>
-              <ode/>
+              <ode />
             </friction>
-            <bounce/>
-            <contact/>
+            <bounce />
+            <contact />
           </surface>
         </collision>
-        <visual name='cone_visual'>
+        <visual name="cone_visual">
           <geometry>
             <cone>
               <radius>0.5</radius>
@@ -378,9 +321,9 @@
       <name>Pallet_Rack</name>
       <pose>4.8070883215010856 2.3173078069121895 -3.655782717347511e-11 -2.7105054312137607e-22 9.757819552369541e-22 -7.781963898540779e-34</pose>
     </include>
-    <model name='box_1'>
+    <model name="box_1">
       <pose>8.4789643055457482 0.055871550665520076 0.49999999980497606 4.997506579776824e-22 -1.296676544839978e-21 4.2666976300162534e-22</pose>
-      <link name='box_link'>
+      <link name="box_link">
         <inertial>
           <inertia>
             <ixx>0.16666</ixx>
@@ -393,7 +336,7 @@
           <mass>1</mass>
           <pose>0 0 0 0 0 0</pose>
         </inertial>
-        <collision name='box_collision'>
+        <collision name="box_collision">
           <geometry>
             <box>
               <size>1 1 1</size>
@@ -401,13 +344,13 @@
           </geometry>
           <surface>
             <friction>
-              <ode/>
+              <ode />
             </friction>
-            <bounce/>
-            <contact/>
+            <bounce />
+            <contact />
           </surface>
         </collision>
-        <visual name='box_visual'>
+        <visual name="box_visual">
           <geometry>
             <box>
               <size>1 1 1</size>
@@ -425,9 +368,9 @@
       <static>false</static>
       <self_collide>false</self_collide>
     </model>
-    <model name='box_2'>
+    <model name="box_2">
       <pose>7.4739868650233339 3.6498542177313453 0.49999999980497606 4.997506579776824e-22 -1.296676544839978e-21 4.2666976300162534e-22</pose>
-      <link name='box_link'>
+      <link name="box_link">
         <inertial>
           <inertia>
             <ixx>0.16666</ixx>
@@ -440,7 +383,7 @@
           <mass>1</mass>
           <pose>0 0 0 0 0 0</pose>
         </inertial>
-        <collision name='box_collision'>
+        <collision name="box_collision">
           <geometry>
             <box>
               <size>1 1 1</size>
@@ -448,13 +391,13 @@
           </geometry>
           <surface>
             <friction>
-              <ode/>
+              <ode />
             </friction>
-            <bounce/>
-            <contact/>
+            <bounce />
+            <contact />
           </surface>
         </collision>
-        <visual name='box_visual'>
+        <visual name="box_visual">
           <geometry>
             <box>
               <size>1 1 1</size>
@@ -497,7 +440,7 @@
       <name>Fridge</name>
       <pose>2.9244235161959562 5.6556168670485212 0 0 0 0</pose>
     </include>
-    <light name='sun' type='directional'>
+    <light name="sun" type="directional">
       <pose>0 0 10 0 0 0</pose>
       <cast_shadows>true</cast_shadows>
       <intensity>1</intensity>

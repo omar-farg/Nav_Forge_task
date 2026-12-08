@@ -28,6 +28,7 @@ setup(
     },
     entry_points={
         "console_scripts": [
+            'pid_path_follower = gazeebo_pkg.pid_path_follower:main',
             "map_node = gazeebo_pkg.map_node:main",
         ],
     },
